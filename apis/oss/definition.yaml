@@ -13,6 +13,11 @@ spec:
     - name: v1alpha1
       served: true
       referenceable: true
+      additionalPrinterColumns:
+        - name: ID
+          type: string
+          jsonPath: .spec.parameters.id
+          description: ID of the cluster monitoring is enabled for.
       schema:
         openAPIV3Schema:
           type: object
