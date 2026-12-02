@@ -13,6 +13,7 @@ _items = [
                     apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
                     kind: "Object"
                     metadata.name: "podmonitorcrossplanerbacmanager-configuration-observability-oss"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "podmonitorcrossplanerbacmanager-configuration-observability-oss"}
                     metadata.labels.type: "podMonitorCrossplaneRbacManager"
                     spec.forProvider.manifest = {
                         apiVersion: "monitoring.coreos.com/v1"
@@ -45,6 +46,7 @@ _items = [
                     apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
                     kind: "Object"
                     metadata.name: "podmonitorcrossplane-configuration-observability-oss"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "podmonitorcrossplane-configuration-observability-oss"}
                     metadata.labels.type: "podMonitorCrossplane"
                     spec.forProvider.manifest = {
                         apiVersion: "monitoring.coreos.com/v1"
@@ -77,6 +79,7 @@ _items = [
                     apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
                     kind: "Object"
                     metadata.name: "podmonitorcrossplaneproviders-configuration-observability-oss"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "podmonitorcrossplaneproviders-configuration-observability-oss"}
                     metadata.labels.type: "podMonitorCrossplaneProviders"
                     spec.forProvider.manifest = {
                         apiVersion: "monitoring.coreos.com/v1"
@@ -109,6 +112,10 @@ _items = [
                     apiVersion: "helm.m.crossplane.io/v1beta1"
                     kind: "Release"
                     metadata.name: "releaseprometheus-configuration-observability-oss"
+                    metadata.annotations = {
+                        "crossplane.io/composition-resource-name": "releaseprometheus-configuration-observability-oss"
+                        "crossplane.io/external-name": "oss"
+                    }
                     spec = {
                         forProvider = {
                             chart = {
@@ -144,6 +151,7 @@ _items = [
                     apiVersion: "protection.crossplane.io/v1beta1"
                     kind: "Usage"
                     metadata.name: "usageprometheusbypodmonitorcrossplanerbacmanager-configuration-observability-oss"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "usageprometheusbypodmonitorcrossplanerbacmanager-configuration-observability-oss"}
                     spec = {
                         by = {
                             apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
@@ -176,6 +184,7 @@ _items = [
                     apiVersion: "protection.crossplane.io/v1beta1"
                     kind: "Usage"
                     metadata.name: "usageprometheusbypodmonitorcrossplane-configuration-observability-oss"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "usageprometheusbypodmonitorcrossplane-configuration-observability-oss"}
                     spec = {
                         by = {
                             apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
@@ -208,6 +217,7 @@ _items = [
                     apiVersion: "protection.crossplane.io/v1beta1"
                     kind: "Usage"
                     metadata.name: "usageprometheusbypodmonitorproviders-configuration-observability-oss"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "usageprometheusbypodmonitorproviders-configuration-observability-oss"}
                     spec = {
                         by = {
                             apiVersion: "kubernetes.m.crossplane.io/v1alpha1"

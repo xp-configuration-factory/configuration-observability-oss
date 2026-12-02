@@ -12,6 +12,7 @@ _items = [
                     apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
                     kind: "Object"
                     metadata.name: "podmonitorcrossplanerbacmanager-test-cluster"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "podmonitorcrossplanerbacmanager-test-cluster"}
                     metadata.labels.type: "podMonitorCrossplaneRbacManager"
                     spec.forProvider.manifest = {
                         apiVersion: "monitoring.coreos.com/v1"
@@ -44,6 +45,7 @@ _items = [
                     apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
                     kind: "Object"
                     metadata.name: "podmonitorcrossplane-test-cluster"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "podmonitorcrossplane-test-cluster"}
                     metadata.labels.type: "podMonitorCrossplane"
                     spec.forProvider.manifest = {
                         apiVersion: "monitoring.coreos.com/v1"
@@ -76,6 +78,7 @@ _items = [
                     apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
                     kind: "Object"
                     metadata.name: "podmonitorcrossplaneproviders-test-cluster"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "podmonitorcrossplaneproviders-test-cluster"}
                     metadata.labels.type: "podMonitorCrossplaneProviders"
                     spec.forProvider.manifest = {
                         apiVersion: "monitoring.coreos.com/v1"
@@ -108,6 +111,10 @@ _items = [
                     apiVersion: "helm.m.crossplane.io/v1beta1"
                     kind: "Release"
                     metadata.name: "releaseprometheus-test-cluster"
+                    metadata.annotations = {
+                        "crossplane.io/composition-resource-name": "releaseprometheus-test-cluster"
+                        "crossplane.io/external-name": "oss"
+                    }
                     spec = {
                         forProvider = {
                             chart = {
@@ -143,6 +150,7 @@ _items = [
                     apiVersion: "protection.crossplane.io/v1beta1"
                     kind: "Usage"
                     metadata.name: "usageprometheusbypodmonitorcrossplanerbacmanager-test-cluster"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "usageprometheusbypodmonitorcrossplanerbacmanager-test-cluster"}
                     spec = {
                         by = {
                             apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
@@ -175,6 +183,7 @@ _items = [
                     apiVersion: "protection.crossplane.io/v1beta1"
                     kind: "Usage"
                     metadata.name: "usageprometheusbypodmonitorcrossplane-test-cluster"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "usageprometheusbypodmonitorcrossplane-test-cluster"}
                     spec = {
                         by = {
                             apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
@@ -207,6 +216,7 @@ _items = [
                     apiVersion: "protection.crossplane.io/v1beta1"
                     kind: "Usage"
                     metadata.name: "usageprometheusbypodmonitorproviders-test-cluster"
+                    metadata.annotations: {"crossplane.io/composition-resource-name": "usageprometheusbypodmonitorproviders-test-cluster"}
                     spec = {
                         by = {
                             apiVersion: "kubernetes.m.crossplane.io/v1alpha1"
