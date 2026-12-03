@@ -75,7 +75,10 @@ func podMonitor(id, prefix, typeLabel, monitorName, appLabel, port string) kuber
 		Kind:       ptr.To(kubernetesv1alpha1.ObjectKindObject),
 		Metadata:   meta(prefix+"-"+id, map[string]string{"type": typeLabel}),
 		Spec: &kubernetesv1alpha1.ObjectSpec{
-			ForProvider: &kubernetesv1alpha1.ObjectSpecForProvider{Manifest: &manifest},
+			// The KCL model defaults the test relied on: managementPolicies ["*"] and watch false.
+			ManagementPolicies: &[]kubernetesv1alpha1.ObjectSpecManagementPoliciesItem{kubernetesv1alpha1.ObjectSpecManagementPoliciesItemObjectSpecManagementPoliciesItem},
+			Watch:              ptr.To(false),
+			ForProvider:        &kubernetesv1alpha1.ObjectSpecForProvider{Manifest: &manifest},
 		},
 	}
 }
@@ -97,6 +100,8 @@ func prometheusRelease(id string) helmv1beta1.Release {
 		Kind:       ptr.To(helmv1beta1.ReleaseKindRelease),
 		Metadata:   m,
 		Spec: &helmv1beta1.ReleaseSpec{
+			// The KCL model default the test relied on: managementPolicies ["*"].
+			ManagementPolicies: &[]helmv1beta1.ReleaseSpecManagementPoliciesItem{helmv1beta1.ReleaseSpecManagementPoliciesItemReleaseSpecManagementPoliciesItem},
 			ForProvider: &helmv1beta1.ReleaseSpecForProvider{
 				Chart: &helmv1beta1.ReleaseSpecForProviderChart{
 					Name:       ptr.To("kube-prometheus-stack"),
