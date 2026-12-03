@@ -98,7 +98,11 @@ func main() {
 		Kind:       ptr.To(metav1alpha1.E2ETestKindE2ETest),
 		Metadata:   &metav1.ObjectMeta{Name: ptr.To("e2etest-compose-oss")},
 		Spec: &metav1alpha1.E2ETestSpec{
+			// The KCL model defaults the test relied on: both timeouts 600 and crossplane state Running.
+			SetupTimeoutSeconds:   ptr.To(600),
+			CleanupTimeoutSeconds: ptr.To(600),
 			Crossplane: &metav1alpha1.E2ETestSpecCrossplane{
+				State: ptr.To(metav1alpha1.E2ETestSpecCrossplaneStateRunning),
 				AutoUpgrade: &metav1alpha1.E2ETestSpecCrossplaneAutoUpgrade{
 					Channel: ptr.To(metav1alpha1.E2ETestSpecCrossplaneAutoUpgradeChannelNone),
 				},
