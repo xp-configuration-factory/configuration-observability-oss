@@ -4,7 +4,6 @@ metadata:
   name: osss.observe.platform.upbound.io
 spec:
   scope: Namespaced
-  defaultCompositeDeletePolicy: Foreground
   group: observe.platform.upbound.io
   names:
     kind: Oss
