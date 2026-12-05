@@ -2,6 +2,7 @@ apiVersion: observe.platform.upbound.io/v1alpha1
 kind: Oss
 metadata:
   name: test-oss
+  namespace: default
 spec:
   parameters:
     id: test-cluster
