@@ -743,8 +743,8 @@ spec:
             {
               "current": {
                 "selected": false,
-                "text": "ec2.aws.upbound.io",
-                "value": "ec2.aws.upbound.io"
+                "text": "ec2.aws.m.upbound.io",
+                "value": "ec2.aws.m.upbound.io"
               },
               "definition": "query_result(upjet_resource_ttr_bucket)",
               "description": "Group",

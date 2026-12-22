@@ -4,7 +4,6 @@ metadata:
   name: osss.observe.platform.upbound.io
 spec:
   scope: Namespaced
-  defaultCompositeDeletePolicy: Foreground
   group: observe.platform.upbound.io
   names:
     kind: Oss
@@ -13,6 +12,11 @@ spec:
     - name: v1alpha1
       served: true
       referenceable: true
+      additionalPrinterColumns:
+        - name: ID
+          type: string
+          jsonPath: .spec.parameters.id
+          description: ID of the cluster monitoring is enabled for.
       schema:
         openAPIV3Schema:
           type: object
