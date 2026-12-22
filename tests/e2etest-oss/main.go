@@ -33,23 +33,6 @@ func main() {
 				"managementPolicies": []any{"*"},
 			}},
 		},
-		// AWS network for EKS.
-		map[string]any{
-			"apiVersion": "aws.platform.upbound.io/v1alpha1",
-			"kind":       "Network",
-			"metadata":   map[string]any{"name": "configuration-observability-oss-network", "namespace": namespace},
-			"spec": map[string]any{"parameters": map[string]any{
-				"id":           clusterID,
-				"region":       region,
-				"vpcCidrBlock": "192.168.0.0/16",
-				"subnets": []any{
-					subnet("us-west-1b", "public", "192.168.0.0/18"),
-					subnet("us-west-1c", "public", "192.168.64.0/18"),
-					subnet("us-west-1b", "private", "192.168.128.0/18"),
-					subnet("us-west-1c", "private", "192.168.192.0/18"),
-				},
-			}},
-		},
 		// EKS cluster to test the observability stack on.
 		map[string]any{
 			"apiVersion": "aws.platform.upbound.io/v1alpha1",
@@ -69,14 +52,14 @@ func main() {
 			"apiVersion": "pkg.crossplane.io/v1",
 			"kind":       "Configuration",
 			"metadata":   map[string]any{"name": "configuration-aws-eks"},
-			"spec":       map[string]any{"package": "xpkg.upbound.io/upbound/configuration-aws-eks:v2.0.0"},
+			"spec":       map[string]any{"package": "xpkg.upbound.io/upbound/configuration-aws-eks:v2.4.0"},
 		},
 		// Provider manifest workaround for rbac readiness.
 		map[string]any{
 			"apiVersion": "pkg.crossplane.io/v1",
 			"kind":       "Provider",
 			"metadata":   map[string]any{"name": "upbound-provider-family-aws"},
-			"spec":       map[string]any{"package": "xpkg.upbound.io/upbound/provider-family-aws:v2.3.0"},
+			"spec":       map[string]any{"package": "xpkg.upbound.io/upbound/provider-family-aws:v2.10.0"},
 		},
 	)
 	extraResources := resourcesToItems[metav1alpha1.E2ETestSpecExtraResourcesItem](
@@ -90,6 +73,26 @@ func main() {
 				"upbound": map[string]any{"webIdentity": map[string]any{
 					"roleARN": "arn:aws:iam::609897127049:role/solutions-e2e-provider-aws",
 				}},
+			}},
+		},
+		// Not a manifest: up deletes manifests all at once, and in-cluster
+		// controllers (public subnets) lose the AWS APIs with the network's
+		// routes before they delete their volumes and load balancers. The
+		// workflow deletes extraResources after everything else.
+		map[string]any{
+			"apiVersion": "aws.platform.upbound.io/v1alpha1",
+			"kind":       "Network",
+			"metadata":   map[string]any{"name": "configuration-observability-oss-network", "namespace": namespace},
+			"spec": map[string]any{"parameters": map[string]any{
+				"id":           clusterID,
+				"region":       region,
+				"vpcCidrBlock": "192.168.0.0/16",
+				"subnets": []any{
+					subnet("us-west-1b", "public", "192.168.0.0/18"),
+					subnet("us-west-1c", "public", "192.168.64.0/18"),
+					subnet("us-west-1b", "private", "192.168.128.0/18"),
+					subnet("us-west-1c", "private", "192.168.192.0/18"),
+				},
 			}},
 		},
 	)
@@ -106,7 +109,7 @@ func main() {
 				AutoUpgrade: &metav1alpha1.E2ETestSpecCrossplaneAutoUpgrade{
 					Channel: ptr.To(metav1alpha1.E2ETestSpecCrossplaneAutoUpgradeChannelNone),
 				},
-				Version: ptr.To("2.1.3-up.1"),
+				Version: ptr.To("2.5.0-up.1"),
 			},
 			DefaultConditions: &[]string{"Ready"}, // condition types, never expressions
 			Manifests:         &manifests,
