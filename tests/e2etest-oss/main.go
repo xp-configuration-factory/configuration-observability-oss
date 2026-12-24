@@ -109,7 +109,7 @@ func main() {
 				AutoUpgrade: &metav1alpha1.E2ETestSpecCrossplaneAutoUpgrade{
 					Channel: ptr.To(metav1alpha1.E2ETestSpecCrossplaneAutoUpgradeChannelNone),
 				},
-				Version: ptr.To("2.5.0-up.1"),
+				Version: ptr.To("2.5.0-up.2"),
 			},
 			DefaultConditions: &[]string{"Ready"}, // condition types, never expressions
 			Manifests:         &manifests,
