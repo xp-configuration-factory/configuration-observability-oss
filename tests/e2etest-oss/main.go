@@ -59,7 +59,7 @@ func main() {
 			"apiVersion": "pkg.crossplane.io/v1",
 			"kind":       "Provider",
 			"metadata":   map[string]any{"name": "upbound-provider-family-aws"},
-			"spec":       map[string]any{"package": "xpkg.upbound.io/upbound/provider-family-aws:v2.10.0"},
+			"spec":       map[string]any{"package": "xpkg.upbound.io/upbound/provider-family-aws:v2.11.0"},
 		},
 	)
 	extraResources := resourcesToItems[metav1alpha1.E2ETestSpecExtraResourcesItem](
