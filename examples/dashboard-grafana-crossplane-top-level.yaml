@@ -777,7 +777,7 @@ spec:
                     "options": {
                       "mode": "exclude",
                       "names": [
-                        "histogram_quantile(0.95, sum(rate(upjet_resource_ttr_bucket{group=\"lambda.aws.upbound.io\",version=\"v1beta1\",kind=\"Invocation\"}[2m])) by (le))"
+                        "histogram_quantile(0.95, sum(rate(upjet_resource_ttr_bucket{group=\"lambda.aws.m.upbound.io\",version=\"v1beta1\",kind=\"Invocation\"}[2m])) by (le))"
                       ],
                       "prefix": "All except:",
                       "readOnly": true
@@ -1055,8 +1055,8 @@ spec:
             {
               "current": {
                 "selected": true,
-                "text": "s3.aws.upbound.io",
-                "value": "s3.aws.upbound.io"
+                "text": "s3.aws.m.upbound.io",
+                "value": "s3.aws.m.upbound.io"
               },
               "datasource": {
                 "type": "prometheus",
