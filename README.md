@@ -47,7 +47,29 @@ Apply the resource claim as follows to deploy the observability stack:
 kubectl apply -f examples/oss.yaml
 ```
 
-To load dashboards that are part of this configuration repository, apply the following dashboard resource claims:
+The dashboards that are part of this configuration repository, and their folder,
+are managed resources of `provider-grafana`. The composition doesn't create
+them, so this package doesn't activate their types. Crossplane's `default`
+ManagedResourceActivationPolicy activates every type. If your control plane runs
+without it, these types have no CRD and `kubectl apply` fails, so activate them
+first:
+```bash
+cat <<EOF | kubectl apply -f -
+apiVersion: apiextensions.crossplane.io/v1alpha1
+kind: ManagedResourceActivationPolicy
+metadata:
+  name: grafana-dashboards
+spec:
+  activate:
+  - dashboards.oss.grafana.crossplane.io
+  - folders.oss.grafana.crossplane.io
+EOF
+kubectl wait --for=condition=Established --timeout=60s \
+    mrd/dashboards.oss.grafana.crossplane.io \
+    mrd/folders.oss.grafana.crossplane.io
+```
+
+To load the dashboards, apply the following resources:
 ```bash
 kubectl apply -f examples/folder-grafana.yaml
 kubectl apply -f examples/dashboard-grafana-crossplane-health.yaml
