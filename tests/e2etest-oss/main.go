@@ -47,6 +47,15 @@ func main() {
 		},
 	)
 	initResources := resourcesToItems[metav1alpha1.E2ETestSpecInitResourcesItem](
+		// Switches off the default policy, which activates every type: the Oss
+		// becomes Ready only if this package's own policy activates all it
+		// composes. The network and EKS packages ship theirs.
+		map[string]any{
+			"apiVersion": "apiextensions.crossplane.io/v1alpha1",
+			"kind":       "ManagedResourceActivationPolicy",
+			"metadata":   map[string]any{"name": "default"},
+			"spec":       map[string]any{"activate": []any{""}},
+		},
 		// AWS EKS configuration.
 		map[string]any{
 			"apiVersion": "pkg.crossplane.io/v1",
